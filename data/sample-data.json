@@ -1,0 +1,97 @@
+{
+  "users": [
+    {
+      "name": "Alex Turner",
+      "email": "alex.t@dal.ca",
+      "password": "Password1!",
+      "role": "student"
+    },
+    {
+      "name": "Ryan Mitchell",
+      "email": "ryan.m@dal.ca",
+      "password": "Password1!",
+      "role": "student"
+    },
+    {
+      "name": "Sarah Lee",
+      "email": "sarah.l@dal.ca",
+      "password": "Password1!",
+      "role": "student"
+    },
+    {
+      "name": "Admin User",
+      "email": "admin@campuscart.ca",
+      "password": "AdminPass1!",
+      "role": "admin"
+    }
+  ],
+  "listings": [
+    {
+      "title": "Data Structures and Algorithms Textbook",
+      "description": "Textbook for CSCI 2110. In excellent condition with no highlighting or writing. All pages intact. Used for one semester only.",
+      "price": 25.00,
+      "category": "Textbooks",
+      "condition": "Like New",
+      "seller_email": "alex.t@dal.ca",
+      "status": "active"
+    },
+    {
+      "title": "Dell 24 Inch Monitor",
+      "description": "Dell P2419H 24-inch Full HD IPS monitor. Great for studying and productivity. Includes HDMI cable and power cord.",
+      "price": 120.00,
+      "category": "Electronics",
+      "condition": "Good",
+      "seller_email": "ryan.m@dal.ca",
+      "status": "active"
+    },
+    {
+      "title": "IKEA BEKANT Desk",
+      "description": "White IKEA BEKANT desk, 120x80cm. Sturdy and clean. Perfect for a student workspace. Minor surface scratches.",
+      "price": 60.00,
+      "category": "Furniture",
+      "condition": "Used",
+      "seller_email": "ryan.m@dal.ca",
+      "status": "active"
+    },
+    {
+      "title": "Calculus: Early Transcendentals",
+      "description": "Stewart's Calculus textbook, 8th edition. Some highlighting in chapters 1-4 but otherwise in good shape.",
+      "price": 18.00,
+      "category": "Textbooks",
+      "condition": "Good",
+      "seller_email": "sarah.l@dal.ca",
+      "status": "active"
+    },
+    {
+      "title": "Logitech Wireless Mouse",
+      "description": "Logitech M720 Triathlon wireless mouse. Connects via Bluetooth or USB receiver. Battery lasts over a year.",
+      "price": 15.00,
+      "category": "Electronics",
+      "condition": "Like New",
+      "seller_email": "sarah.l@dal.ca",
+      "status": "active"
+    }
+  ],
+  "inquiries": [
+    {
+      "listing_title": "Data Structures and Algorithms Textbook",
+      "buyer_email": "ryan.m@dal.ca",
+      "seller_email": "alex.t@dal.ca",
+      "message": "Hi, is this textbook still available? I can meet on campus tomorrow.",
+      "status": "pending"
+    },
+    {
+      "listing_title": "IKEA BEKANT Desk",
+      "buyer_email": "alex.t@dal.ca",
+      "seller_email": "ryan.m@dal.ca",
+      "message": "Would you take $50 for the desk? I can pick it up this weekend.",
+      "reply": "Sure, $50 works! Let me know when you want to pick it up.",
+      "status": "replied"
+    }
+  ],
+  "savedListings": [
+    { "user_email": "alex.t@dal.ca", "listing_title": "Dell 24 Inch Monitor" },
+    { "user_email": "alex.t@dal.ca", "listing_title": "Logitech Wireless Mouse" },
+    { "user_email": "ryan.m@dal.ca", "listing_title": "Calculus: Early Transcendentals" }
+  ]
+}
