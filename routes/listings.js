@@ -3,6 +3,8 @@ const { body, query } = require("express-validator");
 const validate = require("../middleware/validate");
 const { protect, authorize } = require("../middleware/auth");
 const listingController = require("../controllers/listingController");
+// OPTIMIZATION: In-memory caching to reduce MongoDB round-trips
+const { cacheMiddleware, invalidateCache } = require("../middleware/cache");
 
 var router = express.Router();
 
@@ -13,11 +15,16 @@ router.post("/", protect, [
   body("category").isIn(["Textbooks", "Electronics", "Furniture", "Clothing", "Kitchen", "Sports", "Other"]).withMessage("Invalid category"),
   body("condition").isIn(["New", "Like New", "Good", "Used", "Fair"]).withMessage("Invalid condition"),
   validate
-], listingController.createListing);
+], function(req, res, next) {
+  invalidateCache("/api/listings");
+  next();
+}, listingController.createListing);
 
-router.get("/", listingController.getListings);
+// OPTIMIZATION: Cache GET /api/listings for 60 seconds
+router.get("/", cacheMiddleware(60), listingController.getListings);
 
-router.get("/:id", listingController.getListing);
+// OPTIMIZATION: Cache GET /api/listings/:id for 60 seconds
+router.get("/:id", cacheMiddleware(60), listingController.getListing);
 
 router.put("/:id", protect, [
   body("title").optional().trim().isLength({ max: 150 }).withMessage("Title cannot exceed 150 characters"),
@@ -25,8 +32,14 @@ router.put("/:id", protect, [
   body("category").optional().isIn(["Textbooks", "Electronics", "Furniture", "Clothing", "Kitchen", "Sports", "Other"]).withMessage("Invalid category"),
   body("condition").optional().isIn(["New", "Like New", "Good", "Used", "Fair"]).withMessage("Invalid condition"),
   validate
-], listingController.updateListing);
+], function(req, res, next) {
+  invalidateCache("/api/listings");
+  next();
+}, listingController.updateListing);
 
-router.delete("/:id", protect, listingController.deleteListing);
+router.delete("/:id", protect, function(req, res, next) {
+  invalidateCache("/api/listings");
+  next();
+}, listingController.deleteListing);
 
 module.exports = router;

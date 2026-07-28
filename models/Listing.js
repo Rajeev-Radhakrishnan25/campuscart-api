@@ -57,5 +57,9 @@ var listingSchema = new mongoose.Schema({
 listingSchema.index({ title: "text", description: "text" });
 listingSchema.index({ category: 1, condition: 1, price: 1 });
 listingSchema.index({ seller: 1 });
+// OPTIMIZATION: Compound index for the default query pattern
+listingSchema.index({ status: 1, createdAt: -1 });
+// OPTIMIZATION: Compound index for filtered + sorted queries
+listingSchema.index({ status: 1, category: 1, createdAt: -1 });
 
 module.exports = mongoose.model("Listing", listingSchema);
